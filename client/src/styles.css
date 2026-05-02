@@ -1,0 +1,506 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f8fb;
+  --panel: #ffffff;
+  --panel-soft: #eef7f5;
+  --text: #172033;
+  --muted: #667085;
+  --border: #dfe5ef;
+  --primary: #0f9f8f;
+  --primary-dark: #08786d;
+  --orange: #f97316;
+  --blue: #4f46e5;
+  --danger: #ef4444;
+  --shadow: 0 16px 45px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101318;
+  --panel: #181d25;
+  --panel-soft: #142724;
+  --text: #eef2f7;
+  --muted: #a7b0c0;
+  --border: #2b3442;
+  --primary: #2dd4bf;
+  --primary-dark: #14b8a6;
+  --shadow: 0 16px 45px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 22px 0 48px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0 26px;
+}
+
+.eyebrow,
+.topbar h1,
+.auth-intro h2,
+.panel h2 {
+  margin: 0;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.topbar h1 {
+  margin-top: 4px;
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-button,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.icon-button {
+  width: 40px;
+}
+
+.danger {
+  color: var(--danger);
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 18px;
+  background: var(--primary);
+  color: #06211f;
+  font-weight: 800;
+}
+
+.primary:hover {
+  background: var(--primary-dark);
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.screen-center {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 420px;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.auth-intro {
+  min-height: 480px;
+  padding: 36px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    linear-gradient(rgba(10, 18, 28, 0.1), rgba(10, 18, 28, 0.72)),
+    url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80") center/cover;
+  color: #fff;
+}
+
+.auth-intro h2 {
+  margin-top: 18px;
+  max-width: 720px;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+.auth-intro p {
+  max-width: 520px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.auth-card,
+.budget-panel,
+.expense-form,
+.quick-add,
+.split-panel,
+.chart-panel,
+.expense-list {
+  padding: 18px;
+}
+
+.auth-card {
+  align-self: center;
+  display: grid;
+  gap: 16px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 8px;
+  background: var(--panel-soft);
+}
+
+.segmented button {
+  border: 0;
+  border-radius: 7px;
+  min-height: 38px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.segmented .active {
+  background: var(--panel);
+  color: var(--text);
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 43px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.dashboard {
+  display: grid;
+  gap: 18px;
+}
+
+.stats-grid,
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.charts-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.stat-card {
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.stat-card span {
+  display: block;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(1.5rem, 4vw, 2.35rem);
+  line-height: 1;
+}
+
+.green strong {
+  color: var(--primary);
+}
+
+.orange strong {
+  color: var(--orange);
+}
+
+.blue strong {
+  color: var(--blue);
+}
+
+.summary-strip,
+.alert-box,
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.summary-strip span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.summary-strip strong {
+  font-size: 1.25rem;
+}
+
+.alert-box {
+  justify-content: flex-start;
+  border-color: rgba(249, 115, 22, 0.45);
+  background: rgba(249, 115, 22, 0.12);
+  color: var(--orange);
+  font-weight: 800;
+}
+
+.notice {
+  justify-content: flex-start;
+  color: var(--muted);
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 18px;
+}
+
+.left-stack,
+.right-stack {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.section-title span,
+.quick-add p,
+.budget-panel p,
+.split-panel p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.expense-form .primary,
+.budget-panel .primary {
+  margin-top: 14px;
+  width: 100%;
+}
+
+.quick-add {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.quick-actions button {
+  min-height: 74px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-soft);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  gap: 4px;
+}
+
+.quick-actions strong {
+  color: var(--primary);
+}
+
+.expense-list .table {
+  display: grid;
+  gap: 10px;
+}
+
+.expense-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 40px 40px;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.expense-row strong,
+.expense-row span,
+.expense-row small {
+  display: block;
+}
+
+.expense-row span,
+.expense-row small {
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.budget-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.split-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.split-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.chart-panel h2 {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 900px) {
+  .auth-layout,
+  .main-grid,
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-intro {
+    min-height: 340px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-add {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .app-shell {
+    width: min(100% - 18px, 1180px);
+    padding-top: 12px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .auth-intro {
+    min-height: 300px;
+    padding: 24px;
+  }
+
+  .form-grid,
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: span 1;
+  }
+
+  .summary-strip {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .expense-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .expense-row .icon-button {
+    width: 100%;
+  }
+}
